@@ -1,7 +1,8 @@
-const API = (import.meta.env.VITE_API_URL || 'https://vps66042.publiccloud.com.br').replace(/\/$/, '')
+const API_PUBLICA = (import.meta.env.VITE_API_URL || 'https://vps66042.publiccloud.com.br').replace(/\/$/, '')
+const API = import.meta.env.DEV ? '' : API_PUBLICA
 
 export function apiBase() {
-  return API
+  return API_PUBLICA
 }
 
 export async function api(path, options = {}) {

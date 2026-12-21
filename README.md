@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Abra http://localhost:5173. A API publicada aceita essa origem por CORS.
+Abra http://localhost:5173. Nesse modo, o frontend encaminha as chamadas para a API publicada.
 
 Para usar outra API, copie `frontend/.env.example` para `frontend/.env` e ajuste `VITE_API_URL`.
 
