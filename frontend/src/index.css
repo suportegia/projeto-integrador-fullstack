@@ -1,0 +1,252 @@
+:root {
+  --tinta: #1c2a24;
+  --folha: #f4f1e8;
+  --papel: #fffdf8;
+  --linha: #d9d1c1;
+  --verde: #1f6b4a;
+  --verde-escuro: #164e36;
+  --alerta: #8d2f2f;
+  --ok: #1d5c40;
+  --sombra: 0 16px 40px rgba(28, 42, 36, 0.08);
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  color: var(--tinta);
+  background: var(--folha);
+  line-height: 1.45;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(31, 107, 74, 0.12), transparent 32%),
+    var(--folha);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.app {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+.topo, .painel, .rodape {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  box-shadow: var(--sombra);
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  padding: 24px;
+  border-radius: 24px;
+}
+
+.marca, .subtitulo, .apoio, .rodape {
+  color: #5d675f;
+}
+
+.marca {
+  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1 { margin-bottom: 6px; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+
+.subtitulo { margin-bottom: 0; }
+
+.status {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #e5f4ec;
+  color: var(--ok);
+  white-space: nowrap;
+}
+
+.status-erro {
+  background: #f8e8e6;
+  color: var(--alerta);
+}
+
+.abas {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.aba, .acoes button, .acoes-linha button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.aba {
+  background: transparent;
+  color: var(--tinta);
+  border: 1px solid var(--linha);
+}
+
+.aba.ativa, .acoes button[type="submit"] {
+  background: var(--verde);
+  color: white;
+}
+
+.painel {
+  padding: 22px;
+  border-radius: 24px;
+}
+
+.painel-topo, .consultas, .resultados, .grade {
+  display: grid;
+  gap: 16px;
+}
+
+.painel-topo {
+  grid-template-columns: 1.4fr 0.8fr;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.formulario, .consultas, .resultados {
+  margin-bottom: 18px;
+}
+
+.grade, .consultas, .resultados {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.campo, .busca {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.campo input, .campo select, .campo textarea, .busca input {
+  width: 100%;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: white;
+}
+
+.campo-erro input, .campo-erro select, .campo-erro textarea {
+  border-color: var(--alerta);
+}
+
+.erro-campo {
+  color: var(--alerta);
+  font-size: 0.85rem;
+}
+
+.acoes, .acoes-linha {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.secundario {
+  background: #efeae0;
+  color: var(--tinta);
+}
+
+.perigo {
+  background: #f4d9d6;
+  color: var(--alerta);
+}
+
+.aviso {
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.aviso p { margin: 0; }
+
+.aviso ul { margin: 8px 0 0; }
+
+.aviso-sucesso { background: #e5f4ec; color: var(--ok); }
+
+.aviso-erro { background: #f8e8e6; color: var(--alerta); }
+
+.tabela-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+
+.apoio {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.miniatura {
+  display: block;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.resultados article {
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.rodape {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 760px) {
+  .topo, .painel-topo, .grade, .consultas, .resultados {
+    grid-template-columns: 1fr;
+  }
+
+  .topo { align-items: start; }
+
+  .app { width: min(1120px, calc(100% - 20px)); }
+
+  table, thead, tbody, th, td, tr { display: block; }
+
+  thead { display: none; }
+
+  tr {
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+  }
+
+  td {
+    border: 0;
+    padding: 6px 0;
+  }
+}
