@@ -2,7 +2,7 @@
 
 Sistema acadêmico da Faculdade Gran para cadastro de produtos, fornecedores e associações.
 
-O backend já está publicado em https://vps66042.publiccloud.com.br. O frontend em React consome essa API REST.
+O sistema está publicado em https://vps66042.publiccloud.com.br. O frontend em React consome a API REST no mesmo endereço, nas rotas `/api`.
 
 ## Frontend
 
@@ -27,6 +27,8 @@ npm run preview
 ```
 
 O preview também usa a porta 5173.
+
+A versão publicada fica em https://vps66042.publiccloud.com.br. Os arquivos estáticos são servidos pelo Nginx, e `/api` continua encaminhado para a API local.
 
 ### Páginas
 
