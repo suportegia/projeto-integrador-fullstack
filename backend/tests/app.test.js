@@ -1,6 +1,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const server = require('../app');
+const {createServer} = require('../app');
+const {openDb} = require('../src/db');
+const server = createServer(openDb(':memory:'));
 test('servidor responde Olá, Mundo! com HTTP 200', async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   try {
