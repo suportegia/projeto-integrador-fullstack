@@ -20,6 +20,8 @@ Envie JSON com Content-Type: application/json em POST e PUT.
 | Método | Rota | Operação |
 |---|---|---|
 | GET | /api/health | Estado do servidor |
+| GET | /api/estoque/resumo | Quantidade de produtos, total em estoque e produtos sem estoque |
+| GET | /api/estoque/baixo?limite=10 | Produtos com quantidade igual ou inferior ao limite |
 | GET / POST | /api/produtos | Listar / criar |
 | GET / PUT / DELETE | /api/produtos/:id | Consultar / atualizar / excluir |
 | GET / POST | /api/fornecedores | Listar / criar |
@@ -33,6 +35,8 @@ POST e PUT fornecedor: {"nome":"Fornecedor exemplo","cnpj":"11222333000181","end
 POST e PUT produto: {"nome":"Caneta","descricao":"Caneta azul","categoria":"Papelaria","codigo_barras":"123456789","quantidade":10,"preco":2.50}
 Campos opcionais produto: validade (AAAA-MM-DD), imagem (data URI PNG/JPEG/WebP base64), preço, quantidade e código de barras.
 POST associação: {"produto_id":1,"fornecedor_id":1}; usar IDs reais retornados pelo POST.
+GET /api/estoque/resumo responde {"produtos_cadastrados":1,"quantidade_total":25,"produtos_sem_estoque":0}.
+GET /api/estoque/baixo usa limite 10 quando o parâmetro é omitido. O limite deve ser um inteiro não negativo; valor inválido responde 400.
 Respostas: 200 sucesso, 201 criado, 400 inválido, 404 não encontrado, 409 duplicidade.
 A exclusão de entidade remove seus vínculos (não remove a outra entidade).
 

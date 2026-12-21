@@ -36,6 +36,10 @@ A versão publicada fica em https://vps66042.publiccloud.com.br. Os arquivos est
 - Fornecedores: cadastro, consulta, alteração e exclusão.
 - Associações: vincular, consultar e desvincular fornecedores dos produtos.
 
+Consultas de estoque publicadas:
+- https://vps66042.publiccloud.com.br/api/estoque/resumo
+- https://vps66042.publiccloud.com.br/api/estoque/baixo?limite=10
+
 ## Backend local
 
 Requisitos: Node.js 24 ou superior.

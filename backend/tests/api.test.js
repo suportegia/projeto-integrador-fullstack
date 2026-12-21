@@ -18,6 +18,13 @@ test('CRUD, validações, vínculo e consultas bidirecionais',async()=>{
  [status,data]=await call('POST','produtos',p);assert.equal(status,201);const pid=data.registro.id;
  assert.equal((await call('POST','produtos',p))[0],409);
  assert.equal((await call('GET','produtos'))[1].length,1);
+ [status,data]=await call('GET','estoque/resumo');
+ assert.equal(status,200);
+ assert.deepEqual(data,{produtos_cadastrados:1,quantidade_total:2,produtos_sem_estoque:0});
+ assert.equal((await call('GET','estoque/baixo?limite=1'))[1].produtos.length,0);
+ assert.equal((await call('GET','estoque/baixo?limite=2'))[1].produtos.length,1);
+ assert.equal((await call('GET','estoque/baixo?limite=-1'))[0],400);
+ assert.equal((await call('GET','estoque/baixo?limite=abc'))[0],400);
  assert.equal((await call('PUT','produtos/'+pid,{...p,quantidade:5}))[1].registro.quantidade,5);
  assert.equal((await call('POST','associacoes',{produto_id:pid,fornecedor_id:fid}))[0],201);
  assert.equal((await call('POST','associacoes',{produto_id:pid,fornecedor_id:fid}))[0],409);

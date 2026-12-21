@@ -4,6 +4,7 @@ const {ApiError}=require('./src/validation');
 const produtosController=require('./src/controllers/produtos');
 const fornecedoresController=require('./src/controllers/fornecedores');
 const associacoesController=require('./src/controllers/associacoes');
+const estoqueController=require('./src/controllers/estoque');
 
 async function body(req){
   if(!(req.headers['content-type']||'').toLowerCase().startsWith('application/json'))throw new ApiError(415,'Use Content-Type: application/json');
@@ -12,7 +13,7 @@ async function body(req){
   try{const x=JSON.parse(Buffer.concat(chunks).toString('utf8'));if(!x||typeof x!=='object'||Array.isArray(x))throw Error();return x}catch{throw new ApiError(400,'JSON inválido')}
 }
 function createServer(db=openDb()){
-  const produtos=produtosController(db),fornecedores=fornecedoresController(db),associacoes=associacoesController(db,produtos,fornecedores);
+  const produtos=produtosController(db),fornecedores=fornecedoresController(db),associacoes=associacoesController(db,produtos,fornecedores),estoque=estoqueController(db);
   const server=http.createServer(async(req,res)=>{
     const permitted=process.env.CORS_ORIGIN||'http://localhost:5173';
     if(req.headers.origin===permitted)res.setHeader('Access-Control-Allow-Origin',permitted);
@@ -26,6 +27,8 @@ function createServer(db=openDb()){
       if(method==='OPTIONS'){res.writeHead(204);return res.end()}
       if(p==='/'&&method==='GET'){res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});return res.end('Olá, Mundo!')}
       if(p==='/api/health'&&method==='GET')return send(200,{status:'ok',projeto:'Projeto Integrador Full Stack'});
+      if(p==='/api/estoque/resumo'&&method==='GET')return send(200,estoque.resumo());
+      if(p==='/api/estoque/baixo'&&method==='GET')return send(200,estoque.baixo(url.searchParams.get('limite')));
       const id=x=>{const n=Number(x);if(!Number.isSafeInteger(n)||n<=0)throw new ApiError(400,'Identificador inválido');return n};
       let m=p.match(/^\/api\/(produtos|fornecedores)(?:\/(\d+))?$/);
       if(m){
