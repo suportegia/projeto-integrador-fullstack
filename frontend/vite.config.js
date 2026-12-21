@@ -8,6 +8,11 @@ export default defineConfig(({ mode }) => {
     '/api': {
       target: api,
       changeOrigin: true,
+      configure: (proxyServer) => {
+        proxyServer.on('proxyReq', (proxyReq) => {
+          proxyReq.removeHeader('cookie')
+        })
+      },
     },
   }
 

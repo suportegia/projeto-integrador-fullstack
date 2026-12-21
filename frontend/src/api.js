@@ -11,7 +11,7 @@ export async function api(path, options = {}) {
 
   let response
   try {
-    response = await fetch(`${API}${path}`, { ...options, headers })
+    response = await fetch(`${API}${path}`, { ...options, headers, credentials: 'omit' })
   } catch {
     throw new Error('Não foi possível conectar à API. Verifique a rede e tente novamente.')
   }
@@ -22,7 +22,7 @@ export async function api(path, options = {}) {
     try {
       data = JSON.parse(text)
     } catch {
-      data = { mensagem: text }
+      data = { mensagem: response.ok ? 'A API devolveu uma resposta inválida.' : `Erro HTTP ${response.status}` }
     }
   }
 
